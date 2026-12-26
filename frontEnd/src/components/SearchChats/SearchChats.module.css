@@ -1,0 +1,83 @@
+.searchPanel {
+  margin: 4px 0 12px;
+}
+
+.inputWrapper {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 10px;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  background-color: var(--bg-input);
+  color: var(--text-secondary);
+}
+
+.inputWrapper:focus-within {
+  border-color: var(--text-secondary);
+}
+
+.inputWrapper input {
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--text-primary);
+  font: inherit;
+  font-size: 13px;
+}
+
+.inputWrapper input::placeholder {
+  color: var(--text-secondary);
+}
+
+.inputWrapper input::-webkit-search-cancel-button {
+  display: none;
+}
+
+.closeButton {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  padding: 2px;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+
+.closeButton:hover {
+  background-color: var(--bg-hover);
+  color: var(--text-primary);
+}
+
+.results {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  max-height: 240px;
+  margin-top: 6px;
+  overflow-y: auto;
+}
+
+.result {
+  padding: 8px 10px;
+  border-radius: 6px;
+  color: var(--text-secondary);
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.result:hover {
+  background-color: var(--bg-hover);
+  color: var(--text-primary);
+}
+
+.emptyState {
+  padding: 8px 10px;
+  color: var(--text-secondary);
+  font-size: 12px;
+}

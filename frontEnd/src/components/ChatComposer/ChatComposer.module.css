@@ -1,0 +1,110 @@
+.composerArea {
+  width: min(100%, 820px);
+  margin: 0 auto;
+  padding: 12px 24px 18px;
+}
+
+.composer {
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+  padding: 12px 12px 12px 18px;
+  border: 1px solid var(--border-color);
+  border-radius: 24px;
+  background: var(--bg-input);
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.16);
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.composer:focus-within {
+  border-color: rgba(16, 163, 127, 0.7);
+  box-shadow: 0 0 0 3px rgba(16, 163, 127, 0.12);
+}
+
+.composer textarea {
+  width: 100%;
+  min-width: 0;
+  max-height: 180px;
+  padding: 5px 0;
+  overflow-y: auto;
+  border: 0;
+  outline: 0;
+  resize: none;
+  background: transparent;
+  color: var(--text-primary);
+  font: inherit;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.composer textarea::placeholder {
+  color: var(--text-secondary);
+}
+
+.sendButton {
+  display: grid;
+  width: 36px;
+  height: 36px;
+  flex: 0 0 36px;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: var(--accent-color);
+  color: #fff;
+  cursor: pointer;
+  transition: background-color 150ms ease, transform 150ms ease;
+}
+
+.sendButton:not(:disabled):hover {
+  background: #0d8f70;
+  transform: translateY(-1px);
+}
+
+.sendButton:disabled {
+  background: #555;
+  color: #aaa;
+  cursor: not-allowed;
+}
+
+.sendButton:focus-visible {
+  outline: 2px solid var(--text-primary);
+  outline-offset: 3px;
+}
+
+.spinner {
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.disclaimer,
+.error {
+  margin-top: 9px;
+  color: var(--text-secondary);
+  font-size: 11px;
+  line-height: 1.4;
+  text-align: center;
+}
+
+.error {
+  color: #ff9a9a;
+}
+
+@media (max-width: 600px) {
+  .composerArea {
+    padding: 10px 12px 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .composer,
+  .sendButton,
+  .spinner {
+    transition: none;
+    animation: none;
+  }
+}
