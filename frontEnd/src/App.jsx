@@ -6,6 +6,8 @@ import ChatComposer from './components/ChatComposer/ChatComposer'
 import { useState, useEffect } from 'react'
 import axios from 'axios'
 
+const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000'
+
 function App() {
   const [conversation, setConversation] = useState([])
   const [isSending, setIsSending] = useState(false)
@@ -13,7 +15,7 @@ function App() {
 
   async function fetchconversation() {
     try {
-      const result = await axios.get('http://localhost:5000/api/chat/conversation')
+      const result = await axios.get(`${API_URL}/api/chat/conversation`)
       setConversation(result.data.data)
     } catch (error) {
       console.error('Error fetching conversation:', error)
@@ -29,7 +31,7 @@ function App() {
     setSendError('')
 
     try {
-      const result = await axios.post('http://localhost:5000/api/chat/conversation', {
+      const result = await axios.post(`${API_URL}/api/chat/conversation`, {
         question,
       })
       const { user, assistant } = result.data.data
