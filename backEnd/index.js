@@ -11,7 +11,7 @@ app.use(express.json())
 
 app.use("/api",mainRouter)
 
-const PORT=5000
+const PORT=process.env.PORT
 
 async function startServer(){
     try{
