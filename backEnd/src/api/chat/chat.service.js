@@ -5,13 +5,12 @@ import { GoogleGenAI } from "@google/genai";
 const genAI = new GoogleGenAI(process.env.GEMINI_API_KEY);
 
 export async function getRecentConversationRows(limit = 5) {
-  const limitValue = parseInt(limit);
-
+  const limitValue = Number(limit);
   const safeLimit =
-    Number.isNaN(limitValue) || limitValue <= 0 ? 5 : limitValue;
+    Number.isSafeInteger(limitValue) && limitValue > 0 ? limitValue : 5;
   /* here why do we fetch the rows in decending order and
      then reverse them rather than simply fetching in ascending order */
-  const [rows] = await db.execute(
+  const [rows] = await db.query(
     "SELECT id,CONTENT,role,created_at FROM conversations ORDER BY id DESC LIMIT ?",
     [safeLimit],
   );
@@ -21,11 +20,13 @@ export async function getRecentConversationRows(limit = 5) {
 }
 
 export async function searchConversationRows(query, limit = 20) {
-  const limitValue = parseInt(limit);
+  const limitValue = Number(limit);
   const safeLimit =
-    Number.isNaN(limitValue) || limitValue <= 0 ? 20 : Math.min(limitValue, 100);
+    Number.isSafeInteger(limitValue) && limitValue > 0
+      ? Math.min(limitValue, 100)
+      : 20;
   const searchTerm = `%${query}%`;
-  const [rows] = await db.execute(
+  const [rows] = await db.query(
     "SELECT id, CONTENT, role, created_at FROM conversations WHERE CONTENT LIKE ? ORDER BY created_at DESC, id DESC LIMIT ?",
     [searchTerm, safeLimit],
   );
